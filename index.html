@@ -61,8 +61,35 @@
       text-decoration: none;
     }
 
+    /* SafeGuard image gallery */
+    .project-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 18px 0 24px;
+    }
+    .gallery-item {
+      margin: 0;
+      background: #101d30;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+    }
+    .gallery-item figcaption {
+      padding: 10px 12px;
+      color: var(--muted);
+      font-size: .85rem;
+      border-top: 1px solid var(--line);
+    }
+
     @media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:60px;gap:28px}.grid,.two-col{grid-template-columns:1fr}.statgrid{grid-template-columns:repeat(2,1fr)}.navlinks{gap:12px}.navlinks a{font-size:.82rem}}
-    @media(max-width:520px){.wrap{width:min(100% - 28px,var(--max))}nav{align-items:flex-start;padding:15px 0;flex-direction:column}.navlinks{row-gap:7px}.statgrid{grid-template-columns:1fr 1fr}.card{padding:19px}section{padding:48px 0}}
+    @media(max-width:520px){.wrap{width:min(100% - 28px,var(--max))}nav{align-items:flex-start;padding:15px 0;flex-direction:column}.navlinks{row-gap:7px}.statgrid{grid-template-columns:1fr 1fr}.card{padding:19px}section{padding:48px 0}.gallery-item img{height:190px}}
     
     /* Styles for profile photo and status badges */
     .profile-photo { width: 100%; max-width: 250px; border-radius: 20px; border: 2px solid var(--line); margin-bottom: 18px; object-fit: cover; }
@@ -235,9 +262,40 @@
           <div class="dev-badge">Ongoing Project</div>
           <div class="tagline">Industrial Safety · Wearable IoT · LoRa Communication · Firebase Cloud</div>
           <h3>SafeGuard: IoT-Based Smart Safety Vest and Smart Helmet System for Industrial Worker Safety Monitoring</h3>
-          
-          <!-- If safeguard.png is uploaded to GitHub, it will show. Otherwise, it shows a nice placeholder -->
-          <img src="safeguard.png" alt="SafeGuard Smart Vest and Helmet System" class="project-image" onerror="this.src='https://placehold.co/800x400/142238/a8b6ca?text=SafeGuard+Project+Prototype'">
+
+          <h3 style="margin-top:18px">Abstract</h3>
+          <p>SafeGuard is an IoT-based smart safety system for industrial workers that combines a smart safety vest and a smart helmet to monitor environmental and physiological hazards in real time. The system uses an ESP32-based embedded architecture, multi-sensor fusion for gas, temperature, heart rate, motion/fall and wear detection, LoRa for long-range communication in network-constrained industrial sites, and a Wi-Fi gateway to synchronize data to Firebase. A Flutter-based mobile app and website provide supervisors with live alerts and status dashboards, while local buzzers and LED indicators provide immediate warnings. The design also explores piezoelectric energy harvesting for sustainable low-power operation. The prototype aims to create a proactive “human–environment–equipment” safety net for high-risk industrial environments.</p>
+
+          <div class="project-gallery" aria-label="SafeGuard prototype image gallery">
+            <figure class="gallery-item">
+              <img src="Vest_Front_Side.jpg" alt="SafeGuard smart safety vest — front side" loading="lazy">
+              <figcaption>Smart safety vest — front side</figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <img src="Knee_Band.png" alt="SafeGuard knee band with piezoelectric energy harvesting elements" loading="lazy">
+              <figcaption>Knee band / energy-harvesting prototype</figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <img src="Helmet_Right_Side.png" alt="SafeGuard smart helmet — right side" loading="lazy">
+              <figcaption>Smart helmet — right side</figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <img src="Helmet_Left_Side.png" alt="SafeGuard smart helmet — left side" loading="lazy">
+              <figcaption>Smart helmet — left side</figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <img src="Helmet_Front.png" alt="SafeGuard smart helmet — front" loading="lazy">
+              <figcaption>Smart helmet — front</figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <img src="Helmet_Bottom.png" alt="SafeGuard smart helmet — bottom/internal wiring" loading="lazy">
+              <figcaption>Smart helmet — bottom/internal wiring</figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <img src="Helmet_back.png" alt="SafeGuard smart helmet — back" loading="lazy">
+              <figcaption>Smart helmet — back</figcaption>
+            </figure>
+          </div>
 
           <p>SafeGuard addresses multiple threats in high-risk industrial environments (falls, toxic gases, heat stress) by integrating a smart helmet and smart vest. It utilizes an ESP32, LoRa for long-distance blind-spot coverage, and Firebase for real-time cloud monitoring, creating a comprehensive "human-environment-equipment" safety net.</p>
           
