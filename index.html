@@ -65,10 +65,6 @@ html = r'''<!DOCTYPE html>
     .nav-links { display: flex; align-items: center; justify-content: flex-end; gap: 19px; flex-wrap: wrap; }
     .nav-links a { color: var(--muted); font-size: .86rem; font-weight: 600; }
     .nav-links a:hover { color: var(--accent); text-decoration: none; }
-    .nav-links a.nav-cv {
-      color: #07151d; background: var(--accent); padding: 6px 12px; border-radius: 8px;
-    }
-    .nav-links a.nav-cv:hover { background: #a0f4dd; color: #07151d; }
     .menu-toggle {
       display: none; border: 1px solid var(--line); color: var(--text);
       background: var(--panel); border-radius: 10px; padding: 8px 12px; font: inherit;
@@ -210,16 +206,6 @@ html = r'''<!DOCTYPE html>
       color: var(--muted);
       margin-top: 4px;
     }
-    /* Resource downloads */
-    .resource-card {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 16px; flex-wrap: wrap;
-      padding: 18px 20px; margin-top: 12px;
-      background: rgba(13,25,42,.7);
-      border: 1px solid var(--line); border-radius: 14px;
-    }
-    .resource-card strong { display: block; color: var(--text); font-size: 1rem; }
-    .resource-card span { display: block; color: var(--muted); font-size: .85rem; margin-top: 3px; }
     @media (max-width: 900px) {
       .hero { grid-template-columns: 1fr .7fr; gap: 28px; }
       .nav-links { gap: 12px; }
@@ -273,7 +259,6 @@ html = r'''<!DOCTYPE html>
         <a href="#skills">Skills</a>
         <a href="#experience">Experience</a>
         <a href="#contact">Contact</a>
-        <a class="nav-cv" href="Ajoy_Shil_CV.pdf" download>CV ↓</a>
       </nav>
     </div>
   </header>
@@ -302,7 +287,6 @@ html = r'''<!DOCTYPE html>
         </div>
         <div class="actions">
           <a class="btn btn-primary" href="#publications">Explore my research</a>
-          <a class="btn btn-secondary" href="Ajoy_Shil_CV.pdf" download>Download CV ↓</a>
           <a class="btn btn-secondary" href="https://scholar.google.com/citations?user=pyWInO8AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar ↗</a>
           <a class="btn btn-secondary" href="https://www.linkedin.com/in/ajoy-shil-86668619a/" target="_blank" rel="noopener">LinkedIn ↗</a>
         </div>
@@ -804,13 +788,6 @@ html = r'''<!DOCTYPE html>
         </div>
         <div class="grid">
           <article class="card">
-            <h3>Portfolio source</h3>
-            <p>The source code for this research portfolio is maintained on GitHub.</p>
-            <div class="link-list">
-              <a href="https://github.com/AjoyShil2000/ajoyshil2000.github.io" target="_blank" rel="noopener">View repository ↗</a>
-            </div>
-          </article>
-          <article class="card">
             <h3>GitHub profile</h3>
             <p>Explore additional repositories and project-related code.</p>
             <div class="link-list">
@@ -924,30 +901,11 @@ html = r'''<!DOCTYPE html>
             <h3>Professional &amp; technical profiles</h3>
             <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/ajoy-shil-86668619a/" target="_blank" rel="noopener">Ajoy Shil ↗</a></p>
             <p><strong>GitHub:</strong> <a href="https://github.com/AjoyShil2000" target="_blank" rel="noopener">AjoyShil2000 ↗</a></p>
-            <p><strong>Portfolio repository:</strong> <a href="https://github.com/AjoyShil2000/ajoyshil2000.github.io" target="_blank" rel="noopener">Website source ↗</a></p>
           </article>
           <article class="card">
             <h3>Contact</h3>
             <p><strong>Email:</strong> <a href="mailto:ajoyshil.eee@portcity.edu.bd">ajoyshil.eee@portcity.edu.bd</a></p>
             <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/ajoy-shil-86668619a/" target="_blank" rel="noopener">Connect professionally ↗</a></p>
-          </article>
-          <article class="card">
-            <h3>Downloadable academic documents</h3>
-            <div class="resource-card">
-              <div>
-                <strong>Academic CV</strong>
-                <span>Full education, research, publications, and experience</span>
-              </div>
-              <a class="btn btn-secondary" href="Ajoy_Shil_CV.pdf" download>Download ↓</a>
-            </div>
-            <div class="resource-card">
-              <div>
-                <strong>Research Statement</strong>
-                <span>Previous work, current interests, and future PhD direction</span>
-              </div>
-              <a class="btn btn-secondary" href="Ajoy_Shil_Research_Statement.pdf" download>Download ↓</a>
-            </div>
-            <p class="muted-note">If a document is unavailable, please request it via email.</p>
           </article>
         </div>
       </div>
