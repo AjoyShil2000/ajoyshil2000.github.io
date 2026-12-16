@@ -99,11 +99,22 @@ html = r'''<!DOCTYPE html>
       border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
     }
     .profile-card { padding: 25px; }
+
+    /* Fixed profile photo framing: portrait ratio + upper-center crop */
     .profile-photo {
-      width: 100%; max-width: 250px; aspect-ratio: 1 / 1; object-fit: cover;
-      border-radius: 19px; border: 1px solid var(--line); margin-bottom: 18px;
+      width: 100%;
+      max-width: 240px;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      margin: 0 auto 18px auto;
       background: var(--bg-soft);
+      box-shadow: 0 8px 24px rgba(0,0,0,.25);
     }
+
     .profile-card h2 { font-size: 1.2rem; margin: 0 0 8px; }
     .profile-card p { color: var(--muted); margin: 6px 0; font-size: .93rem; }
     .profile-card .tagline { color: var(--accent-2); font-weight: 700; }
@@ -237,6 +248,7 @@ html = r'''<!DOCTYPE html>
       .highlight strong { font-size: 1.45rem; }
       .actions .btn { width: 100%; }
       .identity-flow { grid-template-columns: 1fr; }
+      .profile-photo { max-width: 210px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
