@@ -1,8 +1,25 @@
-# Ajoy Shil
+<h1 align="center">Ajoy Shil</h1>
 
-**Electrical and Electronic Engineering Graduate | Biomedical IoT Researcher | IMU Data Analyst**
+<p align="center">
+  <img
+    src="ajoy-shil-profile.png"
+    alt="Ajoy Shil — Electrical and Electronic Engineering Researcher | Biomedical IoT Researcher | IMU Data Analyst"
+    width="180"
+    style="border-radius: 16px; border: 1px solid rgba(161,185,215,0.25);"
+  />
+</p>
 
-[Portfolio](https://ajoyshil2000.github.io/) · [Google Scholar](https://scholar.google.com/citations?user=pyWInO8AAAAJ) · [ORCID](https://orcid.org/0009-0004-8453-2406) · [LinkedIn](https://www.linkedin.com/in/ajoy-shil-86668619a/)
+<p align="center">
+  <strong>Electrical and Electronic Engineering Graduate | Biomedical IoT Researcher | IMU Data Analyst</strong>
+</p>
+
+<p align="center">
+  <a href="https://ajoyshil2000.github.io/">Portfolio</a> ·
+  <a href="https://scholar.google.com/citations?user=pyWInO8AAAAJ">Google Scholar</a> ·
+  <a href="https://orcid.org/0009-0004-8453-2406">ORCID</a> ·
+  <a href="https://www.linkedin.com/in/ajoy-shil-86668619a/">LinkedIn</a> ·
+  <a href="https://github.com/AjoyShil2000">GitHub</a>
+</p>
 
 ---
 
@@ -93,6 +110,12 @@ Project-specific contributions are described below. Responsibilities vary by pro
 - Window-based data segmentation
 - Classification-oriented analysis
 - Gait recognition and human movement analysis
+
+![IMU-based gait dataset analysis showing raw sensor waveform and window-based segmentation](./imu-gait-raw-segmentation.png)
+
+![Window-level feature extraction from IMU data](./imu-gait-feature-extraction.png)
+
+![IMU-based gait dataset analysis confirmed analytical workflow](./imu-gait-workflow.png)
 
 Dataset size, sensor specifications, algorithm details, accuracy, experimental results, and publication status are not listed because they are not confirmed in the current project documentation.
 
