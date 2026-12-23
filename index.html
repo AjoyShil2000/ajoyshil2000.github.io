@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Ajoy Shil — Electrical and Electronic Engineering researcher working on biomedical sensing, wearable IoT, edge computing, and intelligent healthcare systems.">
+  <meta name="description" content="Ajoy Shil — Electrical and Electronic Engineering graduate and biomedical IoT researcher working on biomedical sensing, wearable IoT, edge computing, physiological signal processing, and IMU-based human movement analysis.">
   <meta name="theme-color" content="#0b1220">
   <meta property="og:title" content="Ajoy Shil | Research Portfolio">
-  <meta property="og:description" content="Biomedical sensing, wearable health technologies, embedded systems, and edge computing.">
+  <meta property="og:description" content="Biomedical sensing, wearable health technologies, embedded systems, edge computing, and IMU-based gait analysis.">
   <title>Ajoy Shil | Academic Research Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,6 +22,7 @@
       --muted: #a8b8cc;
       --muted-2: #7f91a9;
       --line: rgba(161, 185, 215, .16);
+      --line-strong: rgba(161, 185, 215, .28);
       --accent: #6ee7c8;
       --accent-2: #8bbcff;
       --gold: #f5c66b;
@@ -29,8 +30,14 @@
       --radius: 20px;
       --shadow: 0 18px 55px rgba(0,0,0,.22);
     }
+
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 92px;
+    }
+
     body {
       margin: 0;
       background:
@@ -39,66 +46,224 @@
       color: var(--text);
       font: 16px/1.72 "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
     }
+
     a { color: var(--accent); text-decoration: none; }
-    a:hover { color: #a1f5df; text-decoration: underline; text-underline-offset: 4px; }
+    a:hover {
+      color: #a1f5df;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid rgba(110, 231, 200, .55);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
     img { max-width: 100%; }
     button, a { -webkit-tap-highlight-color: transparent; }
-    .wrap { width: min(var(--max), calc(100% - 42px)); margin: 0 auto; }
-    .skip-link {
-      position: absolute; left: -999px; top: 8px; z-index: 100;
-      padding: 10px 14px; background: var(--accent); color: #07121d; border-radius: 8px;
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
+
+    .wrap {
+      width: min(var(--max), calc(100% - 42px));
+      margin: 0 auto;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -999px;
+      top: 8px;
+      z-index: 100;
+      padding: 10px 14px;
+      background: var(--accent);
+      color: #07121d;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+
     .skip-link:focus { left: 12px; }
+
     .site-header {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(9,17,31,.88); backdrop-filter: blur(16px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9,17,31,.88);
+      backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--line);
     }
+
     .nav {
-      min-height: 74px; display: flex; align-items: center;
-      justify-content: space-between; gap: 24px;
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
     }
-    .brand { color: var(--text); font: 800 1rem Manrope, sans-serif; letter-spacing: .09em; white-space: nowrap; }
+
+    .brand {
+      color: var(--text);
+      font: 800 1rem Manrope, sans-serif;
+      letter-spacing: .09em;
+      white-space: nowrap;
+    }
+
     .brand span { color: var(--accent); }
-    .nav-links { display: flex; align-items: center; justify-content: flex-end; gap: 19px; flex-wrap: wrap; }
-    .nav-links a { color: var(--muted); font-size: .86rem; font-weight: 600; }
-    .nav-links a:hover { color: var(--accent); text-decoration: none; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 19px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: .86rem;
+      font-weight: 600;
+      transition: color .2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
     .menu-toggle {
-      display: none; border: 1px solid var(--line); color: var(--text);
-      background: var(--panel); border-radius: 10px; padding: 8px 12px; font: inherit;
+      display: none;
+      border: 1px solid var(--line);
+      color: var(--text);
+      background: var(--panel);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font: inherit;
+      cursor: pointer;
     }
-    .hero { padding: 88px 0 68px; display: grid; grid-template-columns: 1.45fr .75fr; gap: 56px; align-items: center; }
-    .eyebrow, .section-kicker {
-      color: var(--accent); font-size: .76rem; font-weight: 800;
-      text-transform: uppercase; letter-spacing: .17em;
+
+    .hero {
+      padding: 88px 0 68px;
+      display: grid;
+      grid-template-columns: 1.45fr .75fr;
+      gap: 56px;
+      align-items: center;
     }
-    h1, h2, h3, h4 { font-family: Manrope, "DM Sans", sans-serif; line-height: 1.2; }
-    h1 { font-size: clamp(2.8rem, 7vw, 5.35rem); letter-spacing: -.065em; margin: 13px 0 18px; }
+
+    .eyebrow,
+    .section-kicker {
+      color: var(--accent);
+      font-size: .76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .17em;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: Manrope, "DM Sans", sans-serif;
+      line-height: 1.2;
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 7vw, 5.35rem);
+      letter-spacing: -.065em;
+      margin: 13px 0 18px;
+    }
+
     .hero h1 span { color: var(--accent); }
-    .hero-lead { max-width: 760px; color: var(--muted); font-size: 1.1rem; margin: 0; }
-    .hero-subline { color: var(--accent-2); font-weight: 700; margin: 20px 0 0; }
-    .chips { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 23px; }
+
+    .hero-lead {
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 1.1rem;
+      margin: 0;
+    }
+
+    .hero-subline {
+      color: var(--accent-2);
+      font-weight: 700;
+      margin: 20px 0 0;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 23px;
+    }
+
     .chip {
-      border: 1px solid rgba(139,188,255,.2); background: rgba(20,38,61,.72);
-      color: #cbd9e9; border-radius: 999px; padding: 6px 11px; font-size: .8rem;
+      border: 1px solid rgba(139,188,255,.2);
+      background: rgba(20,38,61,.72);
+      color: #cbd9e9;
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: .8rem;
     }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 27px; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 27px;
+    }
+
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 11px 17px; border-radius: 11px; border: 1px solid var(--line);
-      font-weight: 700; font-size: .9rem; transition: transform .2s, background .2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 17px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      font-weight: 700;
+      font-size: .9rem;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
     }
-    .btn:hover { transform: translateY(-2px); text-decoration: none; }
-    .btn-primary { background: var(--accent); border-color: var(--accent); color: #07151d; }
-    .btn-primary:hover { background: #a0f4dd; color: #07151d; }
-    .btn-secondary { background: rgba(17,31,51,.65); color: var(--text); }
-    .profile-card, .card, .highlight, .interest-card {
+
+    .btn:hover {
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #07151d;
+    }
+
+    .btn-primary:hover {
+      background: #a0f4dd;
+      color: #07151d;
+    }
+
+    .btn-secondary {
+      background: rgba(17,31,51,.65);
+      color: var(--text);
+    }
+
+    .profile-card,
+    .card,
+    .highlight,
+    .interest-card {
       background: linear-gradient(145deg, rgba(17,31,51,.96), rgba(20,38,61,.9));
-      border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
     }
+
     .profile-card { padding: 25px; }
 
-    /* Fixed profile photo framing: portrait ratio + upper-center crop */
     .profile-photo {
       width: 100%;
       max-width: 240px;
@@ -113,74 +278,359 @@
       box-shadow: 0 8px 24px rgba(0,0,0,.25);
     }
 
-    .profile-card h2 { font-size: 1.2rem; margin: 0 0 8px; }
-    .profile-card p { color: var(--muted); margin: 6px 0; font-size: .93rem; }
-    .profile-card .tagline { color: var(--accent-2); font-weight: 700; }
-    section { padding: 68px 0; border-top: 1px solid rgba(161,185,215,.1); }
-    .section-heading { max-width: 820px; margin-bottom: 28px; }
-    .section-title { font-size: clamp(1.85rem, 4vw, 2.75rem); letter-spacing: -.045em; margin: 8px 0 12px; }
-    .lead { color: var(--muted); max-width: 850px; margin: 0; }
-    .grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+    .profile-card h2 {
+      font-size: 1.2rem;
+      margin: 0 0 8px;
+    }
+
+    .profile-card p {
+      color: var(--muted);
+      margin: 6px 0;
+      font-size: .93rem;
+    }
+
+    .profile-card .tagline {
+      color: var(--accent-2);
+      font-weight: 700;
+    }
+
+    section {
+      padding: 68px 0;
+      border-top: 1px solid rgba(161,185,215,.1);
+    }
+
+    .section-heading {
+      max-width: 820px;
+      margin-bottom: 28px;
+    }
+
+    .section-title {
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      letter-spacing: -.045em;
+      margin: 8px 0 12px;
+    }
+
+    .lead {
+      color: var(--muted);
+      max-width: 850px;
+      margin: 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
     .card { padding: 24px; }
-    .card h3 { margin: 0 0 10px; font-size: 1.12rem; }
-    .card p { color: var(--muted); margin: 8px 0; }
-    .card ul { color: var(--muted); padding-left: 19px; margin: 12px 0 0; }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 1.12rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      margin: 8px 0;
+    }
+
+    .card ul {
+      color: var(--muted);
+      padding-left: 19px;
+      margin: 12px 0 0;
+    }
+
     .card li { margin: 7px 0; }
+
     .wide { grid-column: 1 / -1; }
-    .highlights { display: grid; grid-template-columns: repeat(4,1fr); gap: 13px; margin-top: 28px; }
-    .highlight { padding: 19px; box-shadow: none; }
-    .highlight strong { display: block; color: var(--accent); font: 800 1.8rem Manrope, sans-serif; line-height: 1.2; }
-    .highlight span { display: block; color: var(--muted); font-size: .82rem; margin-top: 7px; }
-    .tagline { color: var(--accent-2); font-size: .84rem; font-weight: 700; }
+
+    .project-card {
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(110,231,200,.24);
+      box-shadow: 0 22px 62px rgba(0,0,0,.28);
+    }
+
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 13px;
+      margin-top: 28px;
+    }
+
+    .highlight {
+      padding: 19px;
+      box-shadow: none;
+    }
+
+    .highlight strong {
+      display: block;
+      color: var(--accent);
+      font: 800 1.8rem Manrope, sans-serif;
+      line-height: 1.2;
+    }
+
+    .highlight span {
+      display: block;
+      color: var(--muted);
+      font-size: .82rem;
+      margin-top: 7px;
+    }
+
+    .tagline {
+      color: var(--accent-2);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
     .status {
-      display: inline-flex; align-items: center; gap: 7px; border-radius: 7px;
-      padding: 5px 10px; font-size: .76rem; font-weight: 800; margin-bottom: 13px;
-      border: 1px solid rgba(110,231,200,.24); color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: .76rem;
+      font-weight: 800;
+      margin-bottom: 13px;
+      border: 1px solid rgba(110,231,200,.24);
+      color: var(--accent);
       background: rgba(110,231,200,.08);
     }
-    .status.pending { color: var(--gold); border-color: rgba(245,198,107,.25); background: rgba(245,198,107,.08); }
-    .status.ongoing { color: var(--accent-2); border-color: rgba(139,188,255,.25); background: rgba(139,188,255,.08); }
-    .project-image {
-      width: 100%; max-height: 440px; object-fit: cover; border-radius: 13px;
-      border: 1px solid var(--line); margin: 17px 0 20px; background: var(--bg-soft);
+
+    .status.pending {
+      color: var(--gold);
+      border-color: rgba(245,198,107,.25);
+      background: rgba(245,198,107,.08);
     }
-    .project-gallery { display: grid; grid-template-columns: repeat(auto-fit,minmax(190px,1fr)); gap: 13px; margin: 18px 0 23px; }
-    .gallery-item { margin: 0; background: #0d192a; border: 1px solid var(--line); border-radius: 13px; overflow: hidden; }
-    .gallery-item img { width: 100%; height: 195px; object-fit: cover; display: block; }
-    .gallery-item figcaption { color: var(--muted); font-size: .82rem; padding: 9px 11px; }
-    .stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 11px; margin: 22px 0; }
-    .stat { background: rgba(9,17,31,.58); border: 1px solid var(--line); border-radius: 13px; padding: 15px; }
-    .stat strong { display: block; color: var(--accent); font: 800 1.35rem Manrope,sans-serif; line-height: 1.25; }
-    .stat span { display: block; color: var(--muted); font-size: .77rem; margin-top: 6px; }
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    .subheading { margin: 21px 0 7px; font-size: 1rem; }
-    .callout { border-left: 3px solid var(--accent); padding: 14px 17px; background: rgba(110,231,200,.06); border-radius: 0 11px 11px 0; color: var(--muted); margin-top: 20px; }
-    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 13px; margin-top: 12px; }
-    table { border-collapse: collapse; width: 100%; min-width: 540px; }
-    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--line); }
-    th { color: var(--accent); background: rgba(20,38,61,.8); font-size: .84rem; }
-    td { color: var(--muted); font-size: .88rem; }
+
+    .status.ongoing {
+      color: var(--accent-2);
+      border-color: rgba(139,188,255,.25);
+      background: rgba(139,188,255,.08);
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 4px;
+    }
+
+    .tag {
+      border: 1px solid rgba(139,188,255,.18);
+      background: rgba(9,17,31,.45);
+      color: #cbd9e9;
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: .74rem;
+      font-weight: 600;
+    }
+
+    .project-image {
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+      border-radius: 13px;
+      border: 1px solid var(--line);
+      margin: 17px 0 20px;
+      background: var(--bg-soft);
+    }
+
+    .project-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 13px;
+      margin: 18px 0 23px;
+    }
+
+    .gallery-item {
+      margin: 0;
+      background: #0d192a;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      overflow: hidden;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 195px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-item figcaption {
+      color: var(--muted);
+      font-size: .82rem;
+      padding: 9px 11px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 11px;
+      margin: 22px 0;
+    }
+
+    .stat {
+      background: rgba(9,17,31,.58);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 15px;
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--accent);
+      font: 800 1.35rem Manrope, sans-serif;
+      line-height: 1.25;
+    }
+
+    .stat span {
+      display: block;
+      color: var(--muted);
+      font-size: .77rem;
+      margin-top: 6px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .subheading {
+      margin: 21px 0 7px;
+      font-size: 1rem;
+    }
+
+    .callout {
+      border-left: 3px solid var(--accent);
+      padding: 14px 17px;
+      background: rgba(110,231,200,.06);
+      border-radius: 0 11px 11px 0;
+      color: var(--muted);
+      margin-top: 20px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      margin-top: 12px;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 540px;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+    }
+
+    th {
+      color: var(--accent);
+      background: rgba(20,38,61,.8);
+      font-size: .84rem;
+    }
+
+    td {
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
     tr:last-child td { border-bottom: 0; }
-    .publication-meta { color: var(--muted); font-size: .9rem; }
-    .publication-title { font-weight: 700; color: var(--text); }
-    .interest-card { padding: 21px; box-shadow: none; }
-    .interest-card h3 { margin: 0 0 8px; font-size: 1.03rem; }
-    .interest-card p { color: var(--muted); margin: 0; font-size: .9rem; }
-    .muted-note { color: var(--muted-2); font-size: .82rem; }
-    .link-list { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 14px; }
-    .link-list a { font-weight: 700; font-size: .88rem; }
-    .experience-date { color: var(--accent); font-weight: 700; font-size: .86rem; }
-    .footer { padding: 32px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .86rem; }
-    .footer-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+    .publication-meta {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .publication-title {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .interest-card {
+      padding: 21px;
+      box-shadow: none;
+      transition: border-color .2s ease, transform .2s ease;
+    }
+
+    .interest-card:hover {
+      border-color: rgba(110,231,200,.22);
+      transform: translateY(-2px);
+    }
+
+    .interest-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.03rem;
+    }
+
+    .interest-card p {
+      color: var(--muted);
+      margin: 0;
+      font-size: .9rem;
+    }
+
+    .muted-note {
+      color: var(--muted-2);
+      font-size: .82rem;
+    }
+
+    .link-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-top: 14px;
+    }
+
+    .link-list a {
+      font-weight: 700;
+      font-size: .88rem;
+    }
+
+    .experience-date {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: .86rem;
+    }
+
+    .footer {
+      padding: 32px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .86rem;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
     .back-top { color: var(--accent); }
-    /* Research identity strip */
+
     .identity-flow {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 10px;
       margin: 22px 0 30px;
     }
+
     .identity-step {
       background: rgba(17,31,51,.8);
       border: 1px solid var(--line);
@@ -188,11 +638,14 @@
       padding: 14px 12px;
       text-align: center;
     }
+
     .identity-step.future {
       border-color: rgba(245,198,107,.4);
       background: rgba(245,198,107,.06);
     }
+
     .identity-step.future .identity-label { color: var(--gold); }
+
     .identity-label {
       display: block;
       font-size: .66rem;
@@ -202,6 +655,7 @@
       font-weight: 800;
       margin-bottom: 6px;
     }
+
     .identity-step strong {
       display: block;
       font-size: .86rem;
@@ -209,48 +663,136 @@
       font-family: Manrope, sans-serif;
       line-height: 1.3;
     }
+
     .identity-step small {
       display: block;
       font-size: .74rem;
       color: var(--muted);
       margin-top: 4px;
     }
+
+    .workflow {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 18px 0 22px;
+    }
+
+    .workflow-step {
+      background: rgba(9,17,31,.58);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 14px;
+    }
+
+    .workflow-step span {
+      display: block;
+      color: var(--accent);
+      font: 800 .75rem Manrope, sans-serif;
+      letter-spacing: .08em;
+      margin-bottom: 6px;
+    }
+
+    .workflow-step strong {
+      display: block;
+      color: var(--text);
+      font-size: .86rem;
+      line-height: 1.35;
+    }
+
+    .mt-14 { margin-top: 14px; }
+    .mt-18 { margin-top: 18px; }
+
     @media (max-width: 900px) {
-      .hero { grid-template-columns: 1fr .7fr; gap: 28px; }
+      .hero {
+        grid-template-columns: 1fr .7fr;
+        gap: 28px;
+      }
+
       .nav-links { gap: 12px; }
       .nav-links a { font-size: .8rem; }
-      .highlights, .stats { grid-template-columns: repeat(2,1fr); }
-      .grid-3 { grid-template-columns: repeat(2,minmax(0,1fr)); }
-      .identity-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+      .highlights,
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .identity-flow {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .workflow {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
+
     @media (max-width: 700px) {
       .wrap { width: min(var(--max), calc(100% - 30px)); }
       .nav { min-height: 66px; }
+
       .menu-toggle { display: inline-block; }
+
       .nav-links {
-        display: none; position: absolute; left: 15px; right: 15px; top: 66px;
-        padding: 15px; background: #0d192a; border: 1px solid var(--line);
-        border-radius: 14px; box-shadow: var(--shadow); align-items: flex-start;
+        display: none;
+        position: absolute;
+        left: 15px;
+        right: 15px;
+        top: 66px;
+        padding: 15px;
+        background: #0d192a;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+        align-items: flex-start;
       }
-      .nav-links.open { display: flex; flex-direction: column; }
-      .hero { grid-template-columns: 1fr; padding: 62px 0 52px; }
+
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 62px 0 52px;
+      }
+
       .profile-card { max-width: 480px; }
-      .grid, .two-col, .grid-3 { grid-template-columns: 1fr; }
+
+      .grid,
+      .two-col,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
       .wide { grid-column: auto; }
       section { padding: 52px 0; }
       .card { padding: 20px; }
     }
+
     @media (max-width: 430px) {
-      .highlights, .stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .highlights,
+      .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
       .highlight { padding: 14px; }
       .highlight strong { font-size: 1.45rem; }
       .actions .btn { width: 100%; }
       .identity-flow { grid-template-columns: 1fr; }
+      .workflow { grid-template-columns: 1fr; }
       .profile-photo { max-width: 210px; }
     }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      *, *::before, *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
     }
   </style>
 </head>
@@ -266,6 +808,7 @@
         <a href="#interests">Research Interests</a>
         <a href="#publications">Publications</a>
         <a href="#projects">Projects</a>
+        <a href="#research-experience">Lab Experience</a>
         <a href="#skills">Skills</a>
         <a href="#experience">Experience</a>
         <a href="#contact">Contact</a>
@@ -276,24 +819,29 @@
   <main id="main">
     <div class="wrap hero" id="home">
       <div>
-        <div class="eyebrow">Electrical &amp; Electronic Engineering Researcher</div>
+        <div class="eyebrow">Electrical &amp; Electronic Engineering Graduate · Biomedical IoT Researcher · IMU Data Analyst</div>
         <h1>Ajoy <span>Shil</span></h1>
         <p class="hero-lead">
           I am an Electrical and Electronic Engineering graduate from Port City International University, Bangladesh,
-          with a CGPA of 3.94/4.00. My research focuses on developing intelligent, affordable, and reliable healthcare
-          technologies through biomedical sensing, physiological signal processing, embedded systems, and edge computing.
+          with a CGPA of 3.94/4.00. My research focuses on intelligent, affordable, and reliable healthcare
+          technologies through biomedical sensing, physiological signal processing, embedded systems, edge computing,
+          and IMU-based human movement analysis.
         </p>
-        <p class="hero-lead" style="margin-top:14px">
+        <p class="hero-lead mt-14">
           As the first author of a research article published in <em>Measurement</em> (Elsevier), I have worked on
-          designing and experimentally evaluating low-cost IoT-based remote patient-monitoring systems.
+          designing and experimentally evaluating low-cost IoT-based remote patient-monitoring systems. I have also
+          conducted research activities at AIM Photonics Lab on wearable IoT, industrial safety monitoring, and
+          IMU-based gait dataset analysis.
         </p>
-        <p class="hero-subline">Biomedical Sensing · Wearable IoT · Edge Computing · Intelligent Healthcare</p>
+        <p class="hero-subline">Biomedical Sensing · Wearable IoT · Edge Computing · IMU Data Analysis · Intelligent Healthcare</p>
         <div class="chips" aria-label="Research areas">
           <span class="chip">Biomedical Engineering</span>
           <span class="chip">ECG &amp; PPG Signal Processing</span>
           <span class="chip">Wearable Health Technologies</span>
           <span class="chip">Embedded Systems</span>
           <span class="chip">Edge Computing</span>
+          <span class="chip">IMU Data Analysis</span>
+          <span class="chip">Gait Recognition</span>
         </div>
         <div class="actions">
           <a class="btn btn-primary" href="#publications">Explore my research</a>
@@ -302,47 +850,49 @@
         </div>
       </div>
 
-      <aside class="profile-card">
+      <aside class="profile-card" aria-label="Research profile">
         <img src="ajoy-shil-profile.png" alt="Portrait of Ajoy Shil" class="profile-photo">
         <h2>Research profile</h2>
         <p>Electrical and Electronic Engineering graduate</p>
         <p>Port City International University, Bangladesh</p>
         <p><strong>CGPA: 3.94 / 4.00</strong></p>
-        <p class="tagline">Building at the intersection of sensing, embedded intelligence, and connected healthcare.</p>
+        <p class="tagline">Biomedical IoT researcher and IMU data analyst building at the intersection of sensing, embedded intelligence, connected healthcare, and human movement analysis.</p>
         <div class="chips">
           <span class="chip">Research &amp; Development</span>
           <span class="chip">IoT Prototyping</span>
           <span class="chip">Signal Processing</span>
+          <span class="chip">IMU Data Analysis</span>
         </div>
       </aside>
     </div>
 
-    <section id="highlights">
+    <section id="highlights" aria-labelledby="highlights-title">
       <div class="wrap">
         <div class="section-heading">
           <div class="section-kicker">At a glance</div>
-          <h2 class="section-title">Research highlights</h2>
+          <h2 class="section-title" id="highlights-title">Research highlights</h2>
           <p class="lead">A concise overview of my academic background and selected research work.</p>
         </div>
         <div class="highlights">
           <div class="highlight"><strong>3.94/4.00</strong><span>Undergraduate CGPA</span></div>
           <div class="highlight"><strong>Q1</strong><span>Published journal research · Measurement (Elsevier)</span></div>
           <div class="highlight"><strong>First author</strong><span>Published research article</span></div>
-          <div class="highlight"><strong>03</strong><span>Featured research and engineering projects</span></div>
+          <div class="highlight"><strong>04</strong><span>Featured research and engineering projects</span></div>
         </div>
         <p class="muted-note">Journal quartile classifications can vary by subject category and year; consult the relevant indexing source when citing this achievement.</p>
       </div>
     </section>
 
-    <section id="about">
+    <section id="about" aria-labelledby="about-title">
       <div class="wrap">
         <div class="section-heading">
           <div class="section-kicker">01 / About</div>
-          <h2 class="section-title">Engineering for accessible healthcare</h2>
+          <h2 class="section-title" id="about-title">Engineering for accessible healthcare</h2>
           <p class="lead">
             I am an Electrical and Electronic Engineering graduate from Port City International University (PCIU),
             Chattogram, Bangladesh. My academic and project experience brings together biomedical signal acquisition,
-            microcontroller-based systems, wireless communication, data security, and applied data analysis.
+            microcontroller-based systems, wireless communication, data security, applied data analysis, and
+            IMU-based human movement analysis.
           </p>
         </div>
         <div class="grid">
@@ -357,21 +907,24 @@
             <h3>Research approach</h3>
             <p>
               I approach engineering research through problem definition, system design, prototype development,
-              experimental evaluation, and transparent reporting of performance and limitations.
+              experimental evaluation, and transparent reporting of performance and limitations. My work spans
+              biomedical IoT, wearable sensing, embedded edge processing, and analysis of inertial sensor data for
+              gait and movement studies.
             </p>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="interests">
+    <section id="interests" aria-labelledby="interests-title">
       <div class="wrap">
         <div class="section-heading">
           <div class="section-kicker">02 / Research direction</div>
-          <h2 class="section-title">Research interests &amp; future directions</h2>
+          <h2 class="section-title" id="interests-title">Research interests &amp; future directions</h2>
           <p class="lead">
-            My current research foundation is in biomedical sensing and connected healthcare. I am interested in
-            extending this foundation toward intelligent computational methods for biomedical data analysis.
+            My current research foundation is in biomedical sensing, connected healthcare, and IMU-based movement
+            analysis. I am interested in extending this foundation toward intelligent computational methods for
+            biomedical data analysis.
           </p>
         </div>
 
@@ -382,8 +935,8 @@
           </div>
           <div class="identity-step">
             <span class="identity-label">Sensing</span>
-            <strong>Physiological Sensing</strong>
-            <small>ECG / PPG</small>
+            <strong>Physiological &amp; IMU Sensing</strong>
+            <small>ECG / PPG / Motion</small>
           </div>
           <div class="identity-step">
             <span class="identity-label">Processing</span>
@@ -392,7 +945,7 @@
           </div>
           <div class="identity-step">
             <span class="identity-label">Current foundation</span>
-            <strong>Intelligent Healthcare Systems</strong>
+            <strong>Biomedical IoT &amp; Movement Analysis</strong>
           </div>
           <div class="identity-step future">
             <span class="identity-label">Future direction</span>
@@ -415,6 +968,10 @@
             <p>Embedded processing, edge-first architectures, reliable data acquisition, and secure IoT systems.</p>
           </article>
           <article class="interest-card">
+            <h3>IMU &amp; Human Movement Analysis</h3>
+            <p>Inertial sensor dataset analysis, feature extraction, window-based segmentation, gait recognition, and classification-oriented movement analysis.</p>
+          </article>
+          <article class="interest-card">
             <h3>AI for Healthcare</h3>
             <p>Exploring machine learning and deep learning approaches for biomedical data and clinical applications.</p>
           </article>
@@ -424,27 +981,27 @@
           </article>
           <article class="interest-card">
             <h3>Multimodal Biomedical Data</h3>
-            <p>Potential integration of physiological signals, wearable sensor data, and medical imaging information.</p>
+            <p>Potential integration of physiological signals, wearable sensor data, IMU data, and medical imaging information.</p>
           </article>
         </div>
         <div class="callout">
           <strong>Research trajectory:</strong> My established project experience is in physiological sensing, embedded
-          systems, and IoT-based healthcare. AI-driven medical image analysis and 2D/3D imaging are emerging research
-          directions I aim to develop through further study and research training.
+          systems, IoT-based healthcare, and IMU-based gait dataset analysis. AI-driven medical image analysis and
+          2D/3D imaging are emerging research directions I aim to develop through further study and research training.
         </div>
       </div>
     </section>
 
-    <section id="publications">
+    <section id="publications" aria-labelledby="publications-title">
       <div class="wrap">
         <div class="section-heading">
           <div class="section-kicker">03 / Scholarly output</div>
-          <h2 class="section-title">Publications &amp; manuscripts</h2>
+          <h2 class="section-title" id="publications-title">Publications &amp; manuscripts</h2>
           <p class="lead">Published work and manuscripts in the publication process are listed separately to make their status clear.</p>
         </div>
 
-        <article class="card">
-          <div class="status">Published · Measurement (Elsevier)</div>
+        <article class="card project-card">
+          <div class="status">Published · First-author research · Measurement (Elsevier)</div>
           <p class="publication-title">
             Shil, A., Mohajan, J., &amp; Islam, A. J. (2026). “MediEdge: A Low-Cost Edge-Based Cyber-Physical IoT Platform
             for Real-Time Remote Patient Monitoring with Comparative Validation.”
@@ -457,7 +1014,7 @@
           </div>
         </article>
 
-        <article class="card" style="margin-top:18px">
+        <article class="card project-card mt-18">
           <div class="status pending">Submitted · Under review</div>
           <p class="publication-title">
             “LifeTrack: A Low-Cost Edge-First Wearable IoT Platform with Measured Cryptographic Overhead and Edge-Resilience
@@ -470,18 +1027,19 @@
       </div>
     </section>
 
-    <section id="projects">
+    <section id="projects" aria-labelledby="projects-title">
       <div class="wrap">
         <div class="section-heading">
           <div class="section-kicker">04 / Research &amp; development</div>
-          <h2 class="section-title">Selected research projects</h2>
+          <h2 class="section-title" id="projects-title">Selected research projects</h2>
           <p class="lead">
             My projects investigate how affordable embedded platforms can acquire physiological and motion data,
-            process information locally, and communicate useful results reliably.
+            process information locally, and communicate useful results reliably. They also include analysis of
+            IMU datasets for gait recognition and human movement studies.
           </p>
         </div>
 
-        <article class="card wide" id="mediedge">
+        <article class="card wide project-card" id="mediedge">
           <div class="status">Published research · Flagship project</div>
           <div class="tagline">Cyber-Physical IoT · Remote Patient Monitoring · Edge Computing</div>
           <h3>MediEdge: A Low-Cost Edge-Based Cyber-Physical IoT Platform for Real-Time Remote Patient Monitoring with Comparative Validation</h3>
@@ -543,15 +1101,22 @@
           </div>
         </article>
 
-        <article class="card wide" id="lifetrack" style="margin-top:18px">
+        <article class="card wide project-card mt-18" id="lifetrack">
           <div class="status pending">Submitted manuscript · Under review</div>
-          <div class="tagline">Wearable IoT · Edge Processing · Fall Detection · Biomedical Engineering</div>
+          <div class="project-tags" aria-label="LifeTrack project context">
+            <span class="tag">AIM Photonics Lab research activities</span>
+            <span class="tag">Wearable IoT</span>
+            <span class="tag">Edge Processing</span>
+            <span class="tag">Fall Detection</span>
+            <span class="tag">Biomedical Engineering</span>
+          </div>
           <h3>LifeTrack: A Low-Cost Edge-First Wearable IoT Platform with Measured Cryptographic Overhead and Edge-Resilience for Real-Time Health Monitoring and Fall Detection</h3>
           <img src="lifetrack.png" alt="LifeTrack wearable health-monitoring prototype" class="project-image" loading="lazy">
           <p>
             LifeTrack is a low-cost wearable health-monitoring prototype built around a dual-core ESP32. It combines
             physiological sensing, motion-based fall detection, local edge processing, and GSM emergency communication.
-            The design aims to remain useful when Wi-Fi or internet connectivity is unavailable.
+            The design aims to remain useful when Wi-Fi or internet connectivity is unavailable. The project was
+            developed as part of my research activities at AIM Photonics Lab.
           </p>
           <div class="stats">
             <div class="stat"><strong>$45</strong><span>Reported bill of materials</span></div>
@@ -623,9 +1188,93 @@
           </p>
         </article>
 
-        <article class="card wide" id="safeguard" style="margin-top:18px">
+        <article class="card wide project-card mt-18" id="imu-gait">
+          <div class="status ongoing">Research project · IMU data analysis</div>
+          <div class="project-tags" aria-label="IMU project context">
+            <span class="tag">AIM Photonics Lab research activities</span>
+            <span class="tag">IMU Data Analysis</span>
+            <span class="tag">Feature Extraction</span>
+            <span class="tag">Window Segmentation</span>
+            <span class="tag">Gait Recognition</span>
+          </div>
+          <h3>IMU-Based Gait Dataset Analysis</h3>
+          <p class="tagline">Role: IMU Data Analyst · Gait Recognition · Human Movement Analysis</p>
+
+          <p>
+            This project focuses on the analysis of inertial measurement unit (IMU) data for gait recognition and human
+            movement analysis. It was conducted as part of my research activities at AIM Photonics Lab. My confirmed
+            contributions are dataset analysis, feature extraction from IMU data, window-based data segmentation, and
+            classification-oriented analysis.
+          </p>
+
+          <div class="stats">
+            <div class="stat"><strong>IMU</strong><span>Inertial measurement data analysis</span></div>
+            <div class="stat"><strong>Features</strong><span>Feature extraction from IMU data</span></div>
+            <div class="stat"><strong>Windows</strong><span>Window-based data segmentation</span></div>
+            <div class="stat"><strong>Classification</strong><span>Classification-oriented analysis</span></div>
+          </div>
+
+          <div class="workflow" aria-label="IMU analysis workflow">
+            <div class="workflow-step">
+              <span>01</span>
+              <strong>IMU dataset analysis</strong>
+            </div>
+            <div class="workflow-step">
+              <span>02</span>
+              <strong>Feature extraction</strong>
+            </div>
+            <div class="workflow-step">
+              <span>03</span>
+              <strong>Window-based segmentation</strong>
+            </div>
+            <div class="workflow-step">
+              <span>04</span>
+              <strong>Classification-oriented analysis</strong>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div>
+              <h4 class="subheading">Confirmed contributions</h4>
+              <ul>
+                <li>Analysis of an IMU-based gait dataset.</li>
+                <li>Extraction of features from IMU data.</li>
+                <li>Window-based segmentation of movement data.</li>
+                <li>Classification-oriented analysis.</li>
+                <li>Support for gait recognition and human movement analysis.</li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="subheading">Role &amp; research context</h4>
+              <ul>
+                <li><strong>Role:</strong> IMU Data Analyst.</li>
+                <li><strong>Research context:</strong> Research activities at AIM Photonics Lab.</li>
+                <li><strong>Application area:</strong> Gait recognition and human movement analysis.</li>
+                <li><strong>Analysis focus:</strong> IMU dataset analysis, feature extraction, window-based segmentation, and classification-oriented analysis.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="callout">
+            <strong>Research contribution:</strong> This project contributes an IMU data-analysis workflow covering
+            dataset analysis, feature extraction, window-based segmentation, and classification-oriented analysis for
+            gait recognition and human movement studies.
+          </div>
+          <p class="muted-note">
+            Dataset size, sensor specifications, algorithm details, accuracy, experimental results, and publication
+            status are not listed here because they are not confirmed in the current project documentation.
+          </p>
+        </article>
+
+        <article class="card wide project-card mt-18" id="safeguard">
           <div class="status ongoing">Ongoing project · Prototype development</div>
-          <div class="tagline">Industrial Safety · Wearable IoT · LoRa Communication · Environmental Monitoring</div>
+          <div class="project-tags" aria-label="SafeGuard project context">
+            <span class="tag">AIM Photonics Lab research activities</span>
+            <span class="tag">Industrial Safety</span>
+            <span class="tag">Wearable IoT</span>
+            <span class="tag">LoRa Communication</span>
+            <span class="tag">Environmental Monitoring</span>
+          </div>
           <h3>SafeGuard: IoT-Based Smart Safety Vest and Smart Helmet System for Industrial Worker Safety Monitoring</h3>
 
           <h4 class="subheading">Research problem</h4>
@@ -645,7 +1294,8 @@
             The proposed system integrates an ESP32-based smart helmet and safety vest, multi-sensor data acquisition,
             LoRa communication, and cloud-connected monitoring. Local alerts provide immediate warnings, while a Wi-Fi
             gateway synchronizes data to Firebase for supervisor dashboards. A Flutter-based mobile application and web
-            dashboard are intended to provide monitoring information.
+            dashboard are intended to provide monitoring information. The project was developed through my research
+            activities at AIM Photonics Lab.
           </p>
 
           <h4 class="subheading">Current status</h4>
@@ -710,17 +1360,70 @@
       </div>
     </section>
 
-    <section id="skills">
+    <section id="research-experience" aria-labelledby="research-experience-title">
       <div class="wrap">
         <div class="section-heading">
-          <div class="section-kicker">05 / Technical toolkit</div>
-          <h2 class="section-title">Technical skills &amp; research methods</h2>
+          <div class="section-kicker">05 / Research experience</div>
+          <h2 class="section-title" id="research-experience-title">Research activities at AIM Photonics Lab</h2>
+          <p class="lead">
+            I have conducted research activities at AIM Photonics Lab across wearable IoT, embedded health monitoring,
+            industrial safety, and IMU-based human movement analysis.
+          </p>
+        </div>
+
+        <article class="card wide project-card">
+          <div class="status ongoing">Research activities · AIM Photonics Lab</div>
+          <h3>AIM Photonics Lab — Research Activities</h3>
+          <p>
+            The lab-associated projects presented in this portfolio are LifeTrack, SafeGuard, and IMU-Based Gait Dataset
+            Analysis. My work has involved project-specific system development, dataset analysis, feature extraction,
+            window-based segmentation, and classification-oriented analysis. Responsibilities vary by project and are
+            described in each project section.
+          </p>
+
+          <div class="grid-3">
+            <article class="interest-card">
+              <h3>LifeTrack</h3>
+              <p>Wearable IoT platform for real-time health monitoring and fall detection. Manuscript under review at <em>IEEE Journal of Biomedical and Health Informatics</em>.</p>
+              <div class="link-list">
+                <a href="#lifetrack">View project ↓</a>
+              </div>
+            </article>
+            <article class="interest-card">
+              <h3>SafeGuard</h3>
+              <p>IoT-based smart safety vest and smart helmet system for industrial worker safety monitoring. Ongoing prototype development.</p>
+              <div class="link-list">
+                <a href="#safeguard">View project ↓</a>
+              </div>
+            </article>
+            <article class="interest-card">
+              <h3>IMU-Based Gait Dataset Analysis</h3>
+              <p>IMU dataset analysis, feature extraction, window-based segmentation, and classification-oriented analysis. Role: IMU Data Analyst.</p>
+              <div class="link-list">
+                <a href="#imu-gait">View project ↓</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="callout">
+            <strong>Research context:</strong> AIM Photonics Lab research activities connect wearable sensing, embedded
+            intelligence, and human movement analysis. Project-specific contributions are reported only where confirmed.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div class="section-kicker">06 / Technical toolkit</div>
+          <h2 class="section-title" id="skills-title">Technical skills &amp; research methods</h2>
           <p class="lead">A selection of tools and methods used in my engineering projects and research activities.</p>
         </div>
         <div class="grid">
           <article class="card">
             <h3>Programming &amp; Data Analysis</h3>
-            <p>Python, MATLAB, C, C++, data processing, statistical analysis, and result visualization.</p>
+            <p>Python, MATLAB, C, C++, data processing, statistical analysis, result visualization, and IMU dataset analysis.</p>
           </article>
           <article class="card">
             <h3>Biomedical Signal Processing</h3>
@@ -735,6 +1438,10 @@
             <p>AES-256-CBC, HMAC-SHA256, secure data synchronization, cloud-connected systems, and offline data handling.</p>
           </article>
           <article class="card">
+            <h3>IMU &amp; Human Movement Analysis</h3>
+            <p>IMU dataset analysis, feature extraction, window-based segmentation, classification-oriented analysis, gait recognition, and human movement analysis.</p>
+          </article>
+          <article class="card">
             <h3>Experimental Evaluation</h3>
             <p>MAE, Bland–Altman analysis, ICC, reference-device comparison, and prototype performance assessment.</p>
           </article>
@@ -743,15 +1450,15 @@
             <p>Hardware prototyping, system integration, technical documentation, manuscript preparation, and literature-based research.</p>
           </article>
         </div>
-        <p class="muted-note" style="margin-top:15px">Add proficiency levels or additional tools only when you can substantiate them through coursework, projects, or practical use.</p>
+        <p class="muted-note mt-14">Add proficiency levels or additional tools only when you can substantiate them through coursework, projects, or practical use.</p>
       </div>
     </section>
 
-    <section id="methodology">
+    <section id="methodology" aria-labelledby="methodology-title">
       <div class="wrap">
         <div class="section-heading">
-          <div class="section-kicker">06 / Research methodology</div>
-          <h2 class="section-title">How I approach engineering research</h2>
+          <div class="section-kicker">07 / Research methodology</div>
+          <h2 class="section-title" id="methodology-title">How I approach engineering research</h2>
           <p class="lead">
             My projects follow a structured engineering research process — from problem definition through validated
             evaluation and transparent reporting.
@@ -786,11 +1493,11 @@
       </div>
     </section>
 
-    <section id="repositories">
+    <section id="repositories" aria-labelledby="repositories-title">
       <div class="wrap">
         <div class="section-heading">
-          <div class="section-kicker">07 / Code &amp; repositories</div>
-          <h2 class="section-title">Research code &amp; technical resources</h2>
+          <div class="section-kicker">08 / Code &amp; repositories</div>
+          <h2 class="section-title" id="repositories-title">Research code &amp; technical resources</h2>
           <p class="lead">
             Source code, firmware, and technical documentation will be shared as projects progress. Links below point
             to publicly available resources.
@@ -807,8 +1514,9 @@
           <article class="card wide">
             <h3>Project-specific resources</h3>
             <p>
-              Firmware, hardware documentation, and experimental data from MediEdge, LifeTrack, and SafeGuard can be
-              made available on request, subject to publication and institutional constraints.
+              Firmware, hardware documentation, experimental data, and IMU analysis documentation from MediEdge,
+              LifeTrack, SafeGuard, and IMU-Based Gait Dataset Analysis can be made available on request, subject to
+              publication and institutional constraints.
             </p>
             <p class="muted-note">
               If you are a researcher interested in collaboration or reproducibility, please get in touch via the contact section.
@@ -818,16 +1526,24 @@
       </div>
     </section>
 
-    <section id="experience">
+    <section id="experience" aria-labelledby="experience-title">
       <div class="wrap">
         <div class="section-heading">
-          <div class="section-kicker">08 / Experience &amp; leadership</div>
-          <h2 class="section-title">Research, professional &amp; leadership experience</h2>
+          <div class="section-kicker">09 / Experience &amp; leadership</div>
+          <h2 class="section-title" id="experience-title">Research, professional &amp; leadership experience</h2>
         </div>
         <div class="grid">
           <article class="card wide">
             <h3>Research &amp; industrial experience</h3>
-            <p><strong>Industrial Trainee — Bangladesh Power Development Board (BPDB)</strong></p>
+            <p><strong>Research Activities — AIM Photonics Lab</strong></p>
+            <p class="experience-date">Wearable IoT · Health Monitoring · Industrial Safety · IMU-Based Gait Analysis</p>
+            <ul>
+              <li>Conducted research activities associated with LifeTrack, SafeGuard, and IMU-Based Gait Dataset Analysis.</li>
+              <li>Contributed to project-specific system development, dataset analysis, feature extraction, window-based segmentation, and classification-oriented analysis, as described in the project sections.</li>
+              <li>Worked across biomedical IoT, wearable sensing, embedded edge processing, and human movement analysis.</li>
+            </ul>
+
+            <p class="mt-18"><strong>Industrial Trainee — Bangladesh Power Development Board (BPDB)</strong></p>
             <p class="experience-date">Hathazari 100 MW Peaking Power Station · 26 September 2024 – 08 October 2024</p>
             <ul>
               <li>Completed a two-week industrial training program at a 100 MW peaking power station.</li>
@@ -854,18 +1570,18 @@
       </div>
     </section>
 
-    <section id="education">
+    <section id="education" aria-labelledby="education-title">
       <div class="wrap">
         <div class="section-heading">
-          <div class="section-kicker">09 / Education &amp; training</div>
-          <h2 class="section-title">Academic background &amp; certifications</h2>
+          <div class="section-kicker">10 / Education &amp; training</div>
+          <h2 class="section-title" id="education-title">Academic background &amp; certifications</h2>
         </div>
         <div class="grid">
           <article class="card wide">
             <h3>B.Sc. in Electrical and Electronic Engineering</h3>
             <p><strong>Port City International University (PCIU), Chattogram, Bangladesh</strong></p>
             <p class="experience-date">Graduation: February 2026 · CGPA: 3.94 / 4.00</p>
-            <p>Undergraduate coursework and project work in biomedical signal acquisition, microcontroller-based systems, wireless communication, data security, and applied data analysis.</p>
+            <p>Undergraduate coursework and project work in biomedical signal acquisition, microcontroller-based systems, wireless communication, data security, applied data analysis, and IMU-based movement analysis.</p>
           </article>
           <article class="card">
             <h3>Selected certifications</h3>
@@ -890,14 +1606,15 @@
       </div>
     </section>
 
-    <section id="contact">
+    <section id="contact" aria-labelledby="contact-title">
       <div class="wrap">
         <div class="section-heading">
-          <div class="section-kicker">10 / Academic profiles &amp; contact</div>
-          <h2 class="section-title">Academic discussion &amp; collaboration</h2>
+          <div class="section-kicker">11 / Academic profiles &amp; contact</div>
+          <h2 class="section-title" id="contact-title">Academic discussion &amp; collaboration</h2>
           <p class="lead">
             I welcome academic discussion and research collaboration related to biomedical engineering, physiological
-            sensing, wearable technologies, embedded IoT systems, edge computing, and intelligent healthcare.
+            sensing, wearable technologies, embedded IoT systems, edge computing, IMU-based human movement analysis,
+            and intelligent healthcare.
           </p>
         </div>
         <div class="grid">
@@ -925,7 +1642,7 @@
   <footer class="footer">
     <div class="wrap footer-row">
       <span>© <span id="year"></span> Ajoy Shil. All rights reserved.</span>
-      <span>Biomedical sensing · Embedded intelligence · Connected healthcare</span>
+      <span>Biomedical sensing · Embedded intelligence · Connected healthcare · IMU analysis</span>
       <a class="back-top" href="#home">Back to top ↑</a>
     </div>
   </footer>
@@ -934,25 +1651,32 @@
     const menuToggle = document.getElementById("menuToggle");
     const navLinks = document.getElementById("navLinks");
 
-    menuToggle.addEventListener("click", () => {
-      const isOpen = navLinks.classList.toggle("open");
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-    });
-
-    navLinks.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
+    if (menuToggle && navLinks) {
+      menuToggle.addEventListener("click", () => {
+        const isOpen = navLinks.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
       });
-    });
 
-    document.getElementById("year").textContent = new Date().getFullYear();
+      navLinks.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          navLinks.classList.remove("open");
+          menuToggle.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && navLinks.classList.contains("open")) {
+          navLinks.classList.remove("open");
+          menuToggle.setAttribute("aria-expanded", "false");
+          menuToggle.focus();
+        }
+      });
+    }
+
+    const yearElement = document.getElementById("year");
+    if (yearElement) {
+      yearElement.textContent = new Date().getFullYear();
+    }
   </script>
 </body>
 </html>
-'''
-
-out = Path("/mnt/data/ajoy_shil_research_portfolio.html")
-out.write_text(html, encoding="utf-8")
-print(f"Created: {out}")
-print(f"HTML size: {out.stat().st_size:,} bytes")
