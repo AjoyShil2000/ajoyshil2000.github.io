@@ -445,6 +445,12 @@
       background: var(--bg-soft);
     }
 
+    .project-image.contain-image {
+      object-fit: contain;
+      background: #0d192a;
+      padding: 10px;
+    }
+
     .project-gallery {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
@@ -465,6 +471,13 @@
       height: 195px;
       object-fit: cover;
       display: block;
+    }
+
+    .gallery-item.contain-item img {
+      object-fit: contain;
+      background: #0d192a;
+      padding: 8px;
+      height: 220px;
     }
 
     .gallery-item figcaption {
@@ -1200,6 +1213,8 @@
           <h3>IMU-Based Gait Dataset Analysis</h3>
           <p class="tagline">Role: IMU Data Analyst · Gait Recognition · Human Movement Analysis</p>
 
+          <img src="imu-gait-raw-segmentation.png" alt="IMU-based gait dataset analysis showing raw sensor waveform and window-based segmentation" class="project-image contain-image" loading="lazy">
+
           <p>
             This project focuses on the analysis of inertial measurement unit (IMU) data for gait recognition and human
             movement analysis. It was conducted as part of my research activities at AIM Photonics Lab. My confirmed
@@ -1231,6 +1246,17 @@
               <span>04</span>
               <strong>Classification-oriented analysis</strong>
             </div>
+          </div>
+
+          <div class="project-gallery" aria-label="IMU gait analysis figures">
+            <figure class="gallery-item contain-item">
+              <img src="imu-gait-feature-extraction.png" alt="Extracted window-level IMU features: mean, RMS, standard deviation, and peak-to-peak" loading="lazy">
+              <figcaption>Extracted window-level IMU features</figcaption>
+            </figure>
+            <figure class="gallery-item contain-item">
+              <img src="imu-gait-workflow.png" alt="IMU-based gait dataset analysis confirmed analytical workflow" loading="lazy">
+              <figcaption>Confirmed analytical workflow</figcaption>
+            </figure>
           </div>
 
           <div class="two-col">
