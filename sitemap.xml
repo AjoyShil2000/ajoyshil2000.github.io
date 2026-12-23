@@ -12,4 +12,15 @@
       <image:caption>Portrait of Ajoy Shil, Biomedical IoT Researcher and IMU Data Analyst</image:caption>
     </image:image>
   </url>
+  <url>
+    <loc>https://ajoyshil2000.github.io/about.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://ajoyshil2000.github.io/ajoy-shil-profile.png</image:loc>
+      <image:title>About Ajoy Shil — Biomedical IoT Researcher & IMU Data Analyst</image:title>
+      <image:caption>Academic profile of Ajoy Shil</image:caption>
+    </image:image>
+  </url>
 </urlset>
