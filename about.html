@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="About Ajoy Shil — Electrical and Electronic Engineering graduate, Biomedical IoT Researcher, and IMU Data Analyst. First author in Measurement (Elsevier), research activities at AIM Photonics Lab.">
+  <meta name="description" content="About Ajoy Shil — Electrical and Electronic Engineering graduate, Research Assistant at AIM Photonics Lab, first author in Measurement (Elsevier), and IEEE SPICSCON 2026 presenter.">
   <meta name="author" content="Ajoy Shil">
   <meta name="theme-color" content="#0b1220">
   <link rel="canonical" href="https://ajoyshil2000.github.io/about.html">
@@ -11,7 +11,7 @@
   <!-- Open Graph -->
   <meta property="og:type" content="profile">
   <meta property="og:title" content="About Ajoy Shil | Biomedical IoT Researcher & IMU Data Analyst">
-  <meta property="og:description" content="Academic and research profile of Ajoy Shil — EEE graduate (CGPA 3.94/4.00), first author in Measurement (Elsevier), and researcher at AIM Photonics Lab.">
+  <meta property="og:description" content="Academic and research profile of Ajoy Shil — EEE graduate (CGPA 3.94/4.00), first author in Measurement (Elsevier), and Research Assistant at AIM Photonics Lab.">
   <meta property="og:url" content="https://ajoyshil2000.github.io/about.html">
   <meta property="og:image" content="https://ajoyshil2000.github.io/ajoy-shil-profile.png">
   <meta property="og:image:alt" content="Portrait of Ajoy Shil — Electrical and Electronic Engineering Researcher">
@@ -19,10 +19,10 @@
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="About Ajoy Shil | Research Profile">
-  <meta name="twitter:description" content="EEE Graduate | Biomedical IoT Researcher | IMU Data Analyst">
+  <meta name="twitter:description" content="EEE Graduate | Research Assistant at AIM Photonics Lab | Biomedical IoT Researcher | IMU Data Analyst">
   <meta name="twitter:image" content="https://ajoyshil2000.github.io/ajoy-shil-profile.png">
 
-  <title>About Ajoy Shil | Research & Academic Profile</title>
+  <title>About Ajoy Shil | Research &amp; Academic Profile</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,17 +35,18 @@
     "@type": "AboutPage",
     "url": "https://ajoyshil2000.github.io/about.html",
     "name": "About Ajoy Shil",
-    "description": "Academic and research profile of Ajoy Shil — Electrical and Electronic Engineering graduate, Biomedical IoT Researcher, and IMU Data Analyst.",
+    "description": "Academic and research profile of Ajoy Shil — Electrical and Electronic Engineering graduate, Research Assistant at AIM Photonics Lab, Biomedical IoT Researcher, and IMU Data Analyst.",
     "mainEntity": {
       "@type": "Person",
       "name": "Ajoy Shil",
       "url": "https://ajoyshil2000.github.io/",
+      "about": "https://ajoyshil2000.github.io/about.html",
       "image": {
         "@type": "ImageObject",
         "url": "https://ajoyshil2000.github.io/ajoy-shil-profile.png",
         "caption": "Ajoy Shil — Electrical and Electronic Engineering Researcher | Biomedical IoT Researcher | IMU Data Analyst"
       },
-      "jobTitle": "Electrical and Electronic Engineering Graduate | Biomedical IoT Researcher | IMU Data Analyst",
+      "jobTitle": "Research Assistant, AIM Photonics Lab | Electrical and Electronic Engineering Graduate",
       "alumniOf": {
         "@type": "CollegeOrUniversity",
         "name": "Port City International University",
@@ -57,7 +58,13 @@
       },
       "affiliation": {
         "@type": "Organization",
-        "name": "AIM Photonics Lab"
+        "name": "AIM Photonics Lab",
+        "url": "https://aim-photonics-research-lab.netlify.app/"
+      },
+      "memberOf": {
+        "@type": "Organization",
+        "name": "AIM Photonics Lab",
+        "url": "https://aim-photonics-research-lab.netlify.app/researchteam.html"
       },
       "knowsAbout": [
         "Biomedical Engineering",
@@ -77,6 +84,7 @@
         "https://orcid.org/0009-0004-8453-2406",
         "https://www.linkedin.com/in/ajoy-shil-86668619a/",
         "https://github.com/AjoyShil2000",
+        "https://aim-photonics-research-lab.netlify.app/researchteam.html",
         "https://doi.org/10.1016/j.measurement.2026.123099"
       ]
     }
@@ -465,6 +473,14 @@
       color: var(--text);
     }
 
+    .cert-preview {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #0d192a;
+      margin: 12px 0;
+    }
+
     .footer {
       padding: 28px 0;
       border-top: 1px solid var(--line);
@@ -537,7 +553,8 @@
       <nav class="nav-links" id="navLinks" aria-label="Main navigation">
         <a href="index.html">Home</a>
         <a href="about.html" aria-current="page">About</a>
-        <a href="index.html#publications">Publications</a>
+        <a href="publications.html">Publications</a>
+        <a href="resources.html">Resources</a>
         <a href="index.html#projects">Projects</a>
         <a href="index.html#research-experience">Lab Experience</a>
         <a href="index.html#contact">Contact</a>
@@ -548,23 +565,25 @@
   <main id="main">
     <div class="wrap page-hero">
       <div>
-        <div class="eyebrow">About · Entity Profile</div>
+        <div class="eyebrow">About · Entity Profile · Research Assistant, AIM Photonics Lab</div>
         <h1>Ajoy Shil</h1>
         <p class="lead">
           <strong>Ajoy Shil</strong> is an Electrical and Electronic Engineering graduate from Port City International
-          University (PCIU), Chattogram, Bangladesh, with a CGPA of <strong>3.94/4.00</strong>. His research and
-          engineering work focuses on biomedical sensing, physiological signal processing, wearable IoT, embedded edge
-          computing, and IMU-based human movement analysis.
+          University (PCIU), Chattogram, Bangladesh, with a CGPA of <strong>3.94/4.00</strong>. He serves as a
+          <strong>Research Assistant at AIM Photonics Lab</strong>, working across biomedical sensing, physiological
+          signal processing, wearable IoT, embedded edge computing, and IMU-based human movement analysis.
         </p>
         <p class="lead" style="margin-top:14px">
-          He is the first author of a peer-reviewed research article published in <em>Measurement</em> (Elsevier), and
-          has conducted research activities at <strong>AIM Photonics Lab</strong> on wearable health monitoring,
-          industrial safety systems, and IMU-based gait dataset analysis.
+          He is the first author of a peer-reviewed research article published in <em>Measurement</em> (Elsevier),
+          Volume 292, Article 123099 (2026), and first author of a conference paper presented at <em>IEEE SPICSCON 2026</em>
+          (Paper ID: 1118, Track 5: Biomedical Signal Processing).
         </p>
         <div class="btn-row">
-          <a class="btn btn-primary" href="index.html#projects">View Research Projects</a>
-          <a class="btn btn-secondary" href="https://scholar.google.com/citations?user=pyWInO8AAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a>
-          <a class="btn btn-secondary" href="https://orcid.org/0009-0004-8453-2406" target="_blank" rel="noopener">ORCID ↗</a>
+          <a class="btn btn-primary" href="publications.html">View Publications</a>
+          <a class="btn btn-secondary" href="index.html#projects">View Research Projects</a>
+          <a class="btn btn-secondary" href="https://aim-photonics-research-lab.netlify.app/researchteam.html" target="_blank" rel="me noopener">AIM Photonics Lab Profile ↗</a>
+          <a class="btn btn-secondary" href="https://scholar.google.com/citations?user=pyWInO8AAAAJ" target="_blank" rel="me noopener">Google Scholar ↗</a>
+          <a class="btn btn-secondary" href="https://orcid.org/0009-0004-8453-2406" target="_blank" rel="me noopener">ORCID ↗</a>
         </div>
       </div>
 
@@ -578,10 +597,10 @@
           fetchpriority="high"
         >
         <h2>Ajoy Shil</h2>
-        <p>Electrical and Electronic Engineering Graduate</p>
-        <p>Port City International University, Bangladesh</p>
+        <p>Research Assistant, AIM Photonics Lab</p>
+        <p>B.Sc. in EEE · Port City International University, Bangladesh</p>
         <p><strong>CGPA: 3.94 / 4.00</strong></p>
-        <p class="tagline">Biomedical IoT Researcher · IMU Data Analyst · First Author, Measurement (Elsevier)</p>
+        <p class="tagline">Biomedical IoT Researcher · IMU Data Analyst · First Author, Measurement (Elsevier) &amp; IEEE SPICSCON 2026</p>
         <div class="chips">
           <span class="chip">ORCID: 0009-0004-8453-2406</span>
           <span class="chip">Chattogram, Bangladesh</span>
@@ -615,19 +634,21 @@
             </p>
           </article>
           <article class="card">
-            <h3>Peer-Reviewed Contribution</h3>
+            <h3>Peer-Reviewed &amp; Conference Contributions</h3>
             <p>
               As first author, Ajoy Shil published <strong>MediEdge</strong> in <em>Measurement</em> (Elsevier),
-              Volume 292, Article 123099 (2026). The work presents a low-cost edge-based cyber-physical IoT platform for
-              real-time remote patient monitoring with comparative validation against reference devices.
+              Volume 292, Article 123099 (2026). He also presented the first-author conference paper
+              <strong>LifeTrack</strong> at the 5th IEEE International Conference on Signal Processing, Information,
+              Communication and Systems (SPICSCON 2026), Paper ID: 1118, Track 5: Biomedical Signal Processing.
             </p>
           </article>
           <article class="card">
             <h3>Research Activities at AIM Photonics Lab</h3>
             <p>
-              He has conducted research activities at AIM Photonics Lab associated with LifeTrack (wearable IoT health
-              monitoring and fall detection), SafeGuard (industrial worker safety monitoring), and IMU-Based Gait Dataset
-              Analysis (window-based segmentation, feature extraction, and classification-oriented movement analysis).
+              As a Research Assistant at AIM Photonics Lab, he contributes to LifeTrack (wearable IoT health monitoring
+              and fall detection), SafeGuard (industrial worker safety monitoring), and IMU-Based Gait Dataset Analysis
+              (window-based segmentation, feature extraction, and classification-oriented movement analysis).
+              <a href="https://aim-photonics-research-lab.netlify.app/researchteam.html" target="_blank" rel="me noopener">Official Lab Profile ↗</a>
             </p>
           </article>
         </div>
@@ -663,16 +684,24 @@
             <strong>February 2026</strong>
           </div>
           <div class="fact-card">
-            <span>Research Activities</span>
-            <strong>AIM Photonics Lab</strong>
+            <span>Research Appointment</span>
+            <strong>Research Assistant, AIM Photonics Lab</strong>
           </div>
           <div class="fact-card">
-            <span>Publication</span>
+            <span>Journal Publication</span>
             <strong>Measurement (Elsevier), Vol. 292, Article 123099 (2026)</strong>
+          </div>
+          <div class="fact-card">
+            <span>Conference Presentation</span>
+            <strong>IEEE SPICSCON 2026 · Paper ID 1118 · Track 5</strong>
           </div>
           <div class="fact-card">
             <span>ORCID</span>
             <strong>0009-0004-8453-2406</strong>
+          </div>
+          <div class="fact-card">
+            <span>Location</span>
+            <strong>Chattogram, Bangladesh</strong>
           </div>
         </div>
       </div>
@@ -724,7 +753,7 @@
       <div class="wrap">
         <div class="section-heading">
           <div class="section-kicker">04 / Selected Work</div>
-          <h2 class="section-title" id="work-title">Publications and research projects</h2>
+          <h2 class="section-title" id="work-title">Publications, presentations, and research projects</h2>
         </div>
 
         <div class="grid-2">
@@ -741,11 +770,32 @@
             </p>
             <div class="btn-row">
               <a class="btn btn-secondary" href="index.html#mediedge">Project details ↓</a>
+              <a class="btn btn-secondary" href="publications.html#mediedge-pub">Publications page →</a>
             </div>
           </article>
 
           <article class="card">
-            <h3>LifeTrack — Submitted Manuscript</h3>
+            <h3>IEEE SPICSCON 2026 — LifeTrack (First Author)</h3>
+            <p>
+              “LifeTrack: A Low-Cost Multimodal Wearable with On-Device Analytics for Real-Time Wellness and Safety Monitoring,”
+              presented at the <em>5th IEEE International Conference on Signal Processing, Information, Communication and Systems (SPICSCON 2026)</em>,
+              13–14 August 2026, BAUET, Natore, Bangladesh.
+            </p>
+            <p><strong>Paper ID:</strong> 1118 · <strong>Track:</strong> Track 5 — Biomedical Signal Processing</p>
+            <img
+              src="spicscon-2026-certificate.png"
+              alt="IEEE SPICSCON 2026 Certificate of Presentation for Ajoy Shil, Paper ID 1118"
+              class="cert-preview"
+              loading="lazy"
+            >
+            <div class="btn-row">
+              <a class="btn btn-secondary" href="Ajoy_Shil_SPICSCON_2026_Certificate.pdf" target="_blank" rel="noopener">View Certificate (PDF) ↗</a>
+              <a class="btn btn-secondary" href="publications.html#spicscon-pub">Publications page →</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>LifeTrack — Submitted Manuscript (IEEE JBHI)</h3>
             <p>
               “LifeTrack: A Low-Cost Edge-First Wearable IoT Platform with Measured Cryptographic Overhead and
               Edge-Resilience for Real-Time Health Monitoring and Fall Detection.”
@@ -754,6 +804,7 @@
             <p><strong>Context:</strong> AIM Photonics Lab research activities.</p>
             <div class="btn-row">
               <a class="btn btn-secondary" href="index.html#lifetrack">Project details ↓</a>
+              <a class="btn btn-secondary" href="publications.html#jbhi-pub">Publications page →</a>
             </div>
           </article>
 
@@ -767,6 +818,7 @@
             <p><strong>Context:</strong> AIM Photonics Lab research activities.</p>
             <div class="btn-row">
               <a class="btn btn-secondary" href="index.html#imu-gait">Project details ↓</a>
+              <a class="btn btn-secondary" href="resources.html">Research figures →</a>
             </div>
           </article>
 
@@ -792,34 +844,46 @@
           <div class="section-kicker">05 / Official Profiles</div>
           <h2 class="section-title" id="profiles-title">Verified links and academic profiles</h2>
           <p class="lead">
-            These are the official external profiles associated with Ajoy Shil.
+            Official external profiles and verified academic records associated with Ajoy Shil.
           </p>
         </div>
 
         <div class="link-grid">
-          <a class="link-card" href="https://ajoyshil2000.github.io/" target="_blank" rel="noopener">
+          <a class="link-card" href="https://ajoyshil2000.github.io/" target="_blank" rel="me noopener">
             <strong>Research Portfolio ↗</strong>
             <small>ajoyshil2000.github.io</small>
           </a>
-          <a class="link-card" href="https://scholar.google.com/citations?user=pyWInO8AAAAJ" target="_blank" rel="noopener">
+          <a class="link-card" href="https://aim-photonics-research-lab.netlify.app/researchteam.html" target="_blank" rel="me noopener">
+            <strong>AIM Photonics Lab Profile ↗</strong>
+            <small>Research Assistant · Official Research Team</small>
+          </a>
+          <a class="link-card" href="https://scholar.google.com/citations?user=pyWInO8AAAAJ" target="_blank" rel="me noopener">
             <strong>Google Scholar ↗</strong>
             <small>Citation profile and publications</small>
           </a>
-          <a class="link-card" href="https://orcid.org/0009-0004-8453-2406" target="_blank" rel="noopener">
+          <a class="link-card" href="https://orcid.org/0009-0004-8453-2406" target="_blank" rel="me noopener">
             <strong>ORCID ↗</strong>
             <small>0009-0004-8453-2406</small>
           </a>
-          <a class="link-card" href="https://www.linkedin.com/in/ajoy-shil-86668619a/" target="_blank" rel="noopener">
+          <a class="link-card" href="https://www.linkedin.com/in/ajoy-shil-86668619a/" target="_blank" rel="me noopener">
             <strong>LinkedIn ↗</strong>
             <small>Professional profile</small>
           </a>
-          <a class="link-card" href="https://github.com/AjoyShil2000" target="_blank" rel="noopener">
+          <a class="link-card" href="https://github.com/AjoyShil2000" target="_blank" rel="me noopener">
             <strong>GitHub ↗</strong>
             <small>github.com/AjoyShil2000</small>
           </a>
           <a class="link-card" href="https://doi.org/10.1016/j.measurement.2026.123099" target="_blank" rel="noopener">
-            <strong>Published Paper (DOI) ↗</strong>
+            <strong>MediEdge Paper (DOI) ↗</strong>
             <small>Measurement, Elsevier (2026)</small>
+          </a>
+          <a class="link-card" href="publications.html">
+            <strong>Publications Page →</strong>
+            <small>Journal, conference &amp; under-review</small>
+          </a>
+          <a class="link-card" href="resources.html">
+            <strong>Resources &amp; Downloads →</strong>
+            <small>CV, figures, and academic documents</small>
           </a>
         </div>
       </div>
@@ -843,9 +907,12 @@
             <p><a href="mailto:ajoyshil2000@gmail.com">ajoyshil2000@gmail.com</a></p>
           </article>
           <article class="card">
-            <h3>Location</h3>
+            <h3>Location &amp; Availability</h3>
             <p>Chattogram, Bangladesh</p>
             <p class="muted-note">Available for academic collaboration and graduate research opportunities.</p>
+            <div class="btn-row">
+              <a class="btn btn-secondary" href="resources.html">Academic Documents →</a>
+            </div>
           </article>
         </div>
       </div>
