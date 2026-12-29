@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+
+  <!-- Homepage -->
   <url>
     <loc>https://ajoyshil2000.github.io/</loc>
     <lastmod>2026-12-29</lastmod>
@@ -8,16 +10,40 @@
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://ajoyshil2000.github.io/ajoy-shil-profile.png</image:loc>
-      <image:title>Ajoy Shil — Biomedical Engineering Researcher</image:title>
-      <image:caption>Portrait of Ajoy Shil, Biomedical IoT Researcher and IMU Data Analyst</image:caption>
+      <image:title>Ajoy Shil — Research Assistant, AIM Photonics Lab | Biomedical IoT Researcher</image:title>
+      <image:caption>Portrait of Ajoy Shil, Electrical and Electronic Engineering Graduate and IMU Data Analyst</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://ajoyshil2000.github.io/mediedge.png</image:loc>
+      <image:title>MediEdge — Low-Cost Edge-Based Cyber-Physical IoT Platform</image:title>
+      <image:caption>MediEdge remote patient-monitoring hardware prototype (Measurement, Elsevier, 2026)</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://ajoyshil2000.github.io/lifetrack.png</image:loc>
+      <image:title>LifeTrack — Low-Cost Edge-First Wearable IoT Platform</image:title>
+      <image:caption>LifeTrack wearable health-monitoring prototype (IEEE SPICSCON 2026, Paper ID 1118)</image:caption>
     </image:image>
   </url>
+
+  <!-- About Page -->
   <url>
     <loc>https://ajoyshil2000.github.io/about.html</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://ajoyshil2000.github.io/ajoy-shil-profile.png</image:loc>
+      <image:title>About Ajoy Shil — Academic and Research Profile</image:title>
+      <image:caption>Academic profile of Ajoy Shil, Research Assistant at AIM Photonics Lab</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://ajoyshil2000.github.io/spicscon-2026-certificate.png</image:loc>
+      <image:title>IEEE SPICSCON 2026 Certificate of Presentation — Ajoy Shil (Paper ID 1118)</image:title>
+      <image:caption>Certificate of Presentation for LifeTrack at IEEE SPICSCON 2026</image:caption>
+    </image:image>
   </url>
+
+  <!-- Publications Page -->
   <url>
     <loc>https://ajoyshil2000.github.io/publications.html</loc>
     <lastmod>2026-12-29</lastmod>
@@ -26,8 +52,11 @@
     <image:image>
       <image:loc>https://ajoyshil2000.github.io/spicscon-2026-certificate.png</image:loc>
       <image:title>IEEE SPICSCON 2026 Certificate of Presentation — Ajoy Shil (Paper ID 1118)</image:title>
+      <image:caption>First-author IEEE conference presentation certificate, SPICSCON 2026</image:caption>
     </image:image>
   </url>
+
+  <!-- Resources Page -->
   <url>
     <loc>https://ajoyshil2000.github.io/resources.html</loc>
     <lastmod>2026-12-29</lastmod>
@@ -35,15 +64,24 @@
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://ajoyshil2000.github.io/imu-gait-raw-segmentation.png</image:loc>
-      <image:title>IMU Gait Analysis — Window-Based Segmentation</image:title>
+      <image:title>IMU Gait Analysis — Raw Waveform and Window-Based Segmentation</image:title>
+      <image:caption>Raw IMU waveform with window-based segmentation from the IMU-Based Gait Dataset Analysis project</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://ajoyshil2000.github.io/imu-gait-feature-extraction.png</image:loc>
       <image:title>IMU Gait Analysis — Window-Level Feature Extraction</image:title>
+      <image:caption>Extracted window-level IMU features: Mean, RMS, Standard Deviation, and Peak-to-Peak</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://ajoyshil2000.github.io/imu-gait-workflow.png</image:loc>
-      <image:title>IMU Gait Analysis — Analytical Workflow</image:title>
+      <image:title>IMU Gait Analysis — Confirmed Analytical Workflow</image:title>
+      <image:caption>Analytical workflow for IMU dataset analysis, segmentation, feature extraction, and classification-oriented analysis</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://ajoyshil2000.github.io/spicscon-2026-certificate.png</image:loc>
+      <image:title>IEEE SPICSCON 2026 Certificate — Ajoy Shil</image:title>
+      <image:caption>Certificate of Presentation, IEEE SPICSCON 2026, Paper ID 1118</image:caption>
     </image:image>
   </url>
+
 </urlset>
